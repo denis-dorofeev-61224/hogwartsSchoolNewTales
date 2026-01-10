@@ -20,4 +20,9 @@ public class Director {
 
     public int getAge() { return age; }
     public void setAge(int age) { this.age = age; }
+
+    // НОВЫЙ МЕТОД: Получить имя и возраст одной строкой
+    public String getNameAndAge() {
+        return name + " (" + age + " лет)";
+    }
 }
