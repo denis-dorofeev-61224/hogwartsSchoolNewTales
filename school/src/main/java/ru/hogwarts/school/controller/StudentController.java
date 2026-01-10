@@ -46,4 +46,25 @@ public class StudentController {
         List<Student> students = studentService.getAllStudents();
         return ResponseEntity.ok(students);
     }
+    // ---------- НОВЫЕ ЭНДПОЙНТЫ ДЛЯ @Query ЗАПРОСОВ ----------
+
+    @GetMapping("/count")
+    public ResponseEntity<Long> getStudentCount() {
+        Long count = studentService.getStudentCount();
+        return ResponseEntity.ok(count);
+    }
+
+    @GetMapping("/average-age")
+    public ResponseEntity<Double> getAverageAge() {
+        Double averageAge = studentService.getAverageAge();
+        return ResponseEntity.ok(averageAge);
+    }
+
+    @GetMapping("/last-five")
+    public ResponseEntity<List<Student>> getLastFiveStudents() {
+        List<Student> students = studentService.getLastFiveStudents();
+        return ResponseEntity.ok(students);
+    }
+
+
 }

@@ -1,5 +1,7 @@
 package ru.hogwarts.school.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import ru.hogwarts.school.model.Avatar;
@@ -64,5 +66,10 @@ public class AvatarService {
 
         Path filePath = Path.of(avatar.getFilePath());
         return Files.readAllBytes(filePath);
+    }
+
+    // Метод 4: Получить все аватарки с пагинацией
+    public Page<Avatar> getAllAvatars(Pageable pageable) {
+        return avatarRepository.findAll(pageable);
     }
 }

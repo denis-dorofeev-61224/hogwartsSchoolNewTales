@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import ru.hogwarts.school.model.Avatar;
 import ru.hogwarts.school.service.AvatarService;
+import org.springframework.data.domain.Page;       //добавляем эти
+import org.springframework.data.domain.PageRequest;//импорты для
+import org.springframework.data.domain.Pageable;   //нашего задания)))
 
 import java.io.IOException;
 
@@ -65,5 +68,16 @@ public class AvatarController {
         } catch (IOException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
+    }
+
+    // 4. ЭНДПОЙНТ: Получить все аватарки с пагинацией
+    @GetMapping
+    public ResponseEntity<Page<Avatar>> getAllAvatars(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Avatar> avatarsPage = avatarService.getAllAvatars(pageable);
+        return ResponseEntity.ok(avatarsPage);
     }
 }
