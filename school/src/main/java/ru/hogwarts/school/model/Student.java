@@ -1,33 +1,46 @@
 package ru.hogwarts.school.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 
 @Entity
+@Table(
+        name = "student",
+        uniqueConstraints = {
+                @UniqueConstraint(name = "unique_student_name", columnNames = {"name"})
+        }
+)
 public class Student {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     private String name;
-    private int age;
+
+    @Min(16)
+    private int age = 20; // Значение по умолчанию 20
+
     private String additionalSkills;
 
-    // Убрали связь с Faculty, так как в этом ДЗ она не нужна
-    // @ManyToOne
-    // @JoinColumn(name = "faculty_id")
-    // private Faculty faculty;
+    // Восстанавливаем связь с Faculty
+    @ManyToOne
+    @JoinColumn(name = "faculty_id")
+    private Faculty faculty;
 
+    // Конструкторы
     public Student() {
     }
 
-    // Конструктор с основными полями
-    public Student(Long id, String name, int age, String additionalSkills) {
+    public Student(Long id, String name, int age, String additionalSkills, Faculty faculty) {
         this.id = id;
         this.name = name;
         this.age = age;
         this.additionalSkills = additionalSkills;
+        this.faculty = faculty;
     }
 
     // Геттеры
@@ -47,7 +60,9 @@ public class Student {
         return additionalSkills;
     }
 
-    // Убрали геттер для Faculty
+    public Faculty getFaculty() {
+        return faculty;
+    }
 
     // Сеттеры
     public void setId(Long id) {
@@ -66,8 +81,11 @@ public class Student {
         this.additionalSkills = additionalSkills;
     }
 
-    // Убрали сеттер для Faculty
+    public void setFaculty(Faculty faculty) {
+        this.faculty = faculty;
+    }
 
+    // equals, hashCode, toString
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -76,12 +94,13 @@ public class Student {
         return age == student.age &&
                 Objects.equals(id, student.id) &&
                 Objects.equals(name, student.name) &&
-                Objects.equals(additionalSkills, student.additionalSkills);
+                Objects.equals(additionalSkills, student.additionalSkills) &&
+                Objects.equals(faculty, student.faculty);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, age, additionalSkills);
+        return Objects.hash(id, name, age, additionalSkills, faculty);
     }
 
     @Override
@@ -91,6 +110,7 @@ public class Student {
                 ", name='" + name + '\'' +
                 ", age=" + age +
                 ", additionalSkills='" + additionalSkills + '\'' +
+                ", faculty=" + (faculty != null ? faculty.getName() : "null") +
                 '}';
     }
 }
