@@ -46,4 +46,11 @@ public class FacultyController {
         List<Faculty> faculties = facultyService.getAllFaculties();
         return ResponseEntity.ok(faculties);
     }
+
+    //нужный нам гетМэппинг в дз4.5 шаг3
+    @GetMapping("/longest-name")
+    public ResponseEntity<String> getLongestFacultyName() {
+        String name = facultyService.getLongestFacultyName();
+        return name != null ? ResponseEntity.ok(name) : ResponseEntity.notFound().build();
+    }
 }

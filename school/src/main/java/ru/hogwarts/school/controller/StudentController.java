@@ -65,6 +65,19 @@ public class StudentController {
         List<Student> students = studentService.getLastFiveStudents();
         return ResponseEntity.ok(students);
     }
+    //добавляем нужный нам гетМэппинг
+    @GetMapping("/names-starting-with-a")
+    public ResponseEntity<List<String>> getStudentNamesStartingWithA() {
+        List<String> names = studentService.getStudentsNamesStartingWithA();
+        return ResponseEntity.ok(names);
+    }
+    //================================================================
+    //нужный нам ГетМэппинг по шагу2 дз4.5
+    @GetMapping("/average-age-stream")
+    public ResponseEntity<Double> getAverageAgeStream() {
+        double average = studentService.getAverageAgeStream();
+        return ResponseEntity.ok(average);
+    }
 
 
 }

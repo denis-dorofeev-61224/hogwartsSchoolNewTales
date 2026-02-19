@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import ru.hogwarts.school.model.Faculty;
 import ru.hogwarts.school.repository.FacultyRepository;
 import java.util.List;
+import java.util.Comparator; // нужный нам импорт в дз 4.5 шаг3
 
 @Service
 public class FacultyService {
@@ -55,4 +56,13 @@ public class FacultyService {
         log.debug("Total faculties fetched: {}", faculties.size());
         return faculties;
     }
+    //нужный нам метод в дз 4.5 шаг3
+    public String getLongestFacultyName() {
+        log.info("Was invoked method getLongestFacultyName");
+        return facultyRepository.findAll().stream()
+                .map(Faculty::getName)
+                .max(Comparator.comparingInt(String::length))
+                .orElse(null);
+    }
+
 }

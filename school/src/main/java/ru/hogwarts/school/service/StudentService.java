@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.repository.StudentRepository;
 import java.util.List;
+import java.util.stream.Collectors;  // добавили нужный нам импорт
+
 
 @Service
 public class StudentService {
@@ -85,5 +87,24 @@ public class StudentService {
         List<Student> lastFive = studentRepository.findLastFiveStudents();
         log.debug("Last five students: {}", lastFive);
         return lastFive;
+    }
+    // добавили нужный нам метод
+    public List<String> getStudentsNamesStartingWithA() {
+        log.info("Was invoked method getStudentsNamesStartingWithA");
+        List<Student> students = studentRepository.findAll(); // используем findAll() репозитория
+        return students.stream()
+                .map(Student::getName)
+                .filter(name -> name.startsWith("А")) // кириллическая А
+                .map(String::toUpperCase)
+                .sorted()
+                .collect(Collectors.toList());
+    }
+    // метод по шагу 2 дз4.5
+    public double getAverageAgeStream() {
+        log.info("Was invoked method getAverageAgeStream");
+        return studentRepository.findAll().stream()
+                .mapToInt(Student::getAge)
+                .average()
+                .orElse(0.0);
     }
 }
