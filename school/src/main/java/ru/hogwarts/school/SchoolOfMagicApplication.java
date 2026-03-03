@@ -10,7 +10,7 @@ public class SchoolOfMagicApplication {
 
 		SpringApplication.run(SchoolOfMagicApplication.class, args);
 		System.out.println("Hello JavaDev))))");
-		System.out.println("Work with files");
+		System.out.println("Work with files and other... exp., logAndConfig and more...");
 	}
 
 }
