@@ -78,6 +78,78 @@ public class StudentController {
         double average = studentService.getAverageAgeStream();
         return ResponseEntity.ok(average);
     }
+    //НОВЫЙ МЕТОД НАШ ПО ШАГУ 1
+    // ========== Шаг 1: параллельный вывод имён ==========
+    @GetMapping("/print-parallel")
+    public ResponseEntity<String> printParallel() throws InterruptedException {
+        List<Student> students = studentService.getAllStudents();
+        if (students.size() < 6) {
+            return ResponseEntity.badRequest().body("Нужно минимум 6 студентов, а сейчас: " + students.size());
+        }
 
+        // Основной поток (в котором выполняется метод контроллера)
+        System.out.println(students.get(0).getName());
+        System.out.println(students.get(1).getName());
 
+        // Поток для 3-го и 4-го студентов
+        Thread thread1 = new Thread(() -> {
+            System.out.println(students.get(2).getName());
+            System.out.println(students.get(3).getName());
+        });
+
+        // Поток для 5-го и 6-го студентов
+        Thread thread2 = new Thread(() -> {
+            System.out.println(students.get(4).getName());
+            System.out.println(students.get(5).getName());
+        });
+
+        thread1.start();
+        thread2.start();
+
+        // Ждём завершения обоих потоков, чтобы вывод точно попал в консоль до отправки ответа
+        thread1.join();
+        thread2.join();
+
+        return ResponseEntity.ok("Параллельный вывод завершён, проверьте консоль.");
+    }
+
+    //МЕТОДЫ ДЛЯ НАШЕГО ШАГА 2 ДЗ 4.6
+    // ========== Шаг 2: синхронизированный вывод имён ==========
+    // Синхронизированный метод для печати одного имени
+    private synchronized void printName(String name) {
+        System.out.println(name);
+    }
+
+    @GetMapping("/print-synchronized")
+    public ResponseEntity<String> printSynchronized() throws InterruptedException {
+        List<Student> students = studentService.getAllStudents();
+        if (students.size() < 6) {
+            return ResponseEntity.badRequest().body("Нужно минимум 6 студентов, а сейчас: " + students.size());
+        }
+
+        // Основной поток выводит первых двух
+        printName(students.get(0).getName());
+        printName(students.get(1).getName());
+
+        // Поток для третьего и четвёртого
+        Thread thread1 = new Thread(() -> {
+            printName(students.get(2).getName());
+            printName(students.get(3).getName());
+        });
+
+        // Поток для пятого и шестого
+        Thread thread2 = new Thread(() -> {
+            printName(students.get(4).getName());
+            printName(students.get(5).getName());
+        });
+
+        thread1.start();
+        thread2.start();
+
+        // Ждём завершения потоков
+        thread1.join();
+        thread2.join();
+
+        return ResponseEntity.ok("Синхронизированный вывод завершён, проверьте консоль.");
+    }
 }
